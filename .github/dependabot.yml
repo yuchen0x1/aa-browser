@@ -8,7 +8,15 @@ updates:
     groups:
       electron-toolchain:
         patterns: ['electron', 'electron-*', '@electron/*', 'typescript', '@types/*']
+      all-npm:
+        patterns:
+          - "*"
   - package-ecosystem: github-actions
     directory: /
+    open-pull-requests-limit: 3
+    groups:
+      all-github-actions:
+        patterns:
+          - "*"
     schedule:
       interval: weekly
