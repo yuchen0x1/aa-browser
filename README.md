@@ -22,7 +22,7 @@
   <a href="./docs/i18n/readmes/README.hi.md">हिन्दी</a>
 </p>
 
-> 其他语言版本是精简导读，安装、接入、安全与工具的权威细节以本文件为准。语言清单见 [`docs/i18n/readme-languages.json`](./docs/i18n/readme-languages.json)。
+> 其他语言版本是精简导读，安装、接入、安全与工具的权威细节以本文件为准。语言清单见 [`docs/i18n/readme-languages.jsonon`](./docs/i18n/readme-languages.jsonon)。
 
 <p align="center">
   <img src="./docs/media/aa-browser-demo.webp" alt="Aa Browser —— 为 Agent 而生的浏览器" width="720" />
