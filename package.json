@@ -105,14 +105,14 @@
   ],
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@types/ws": "^8.18.2",
-    "electron": "^45.6.1",
+    "electron": "^45.8.2",
     "electron-builder": "^26.18.0",
     "electron-vite": "^6.0.0",
     "js-yaml": "^5.5.0",
     "rolldown": "^1.4.0",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   },
   "dependencies": {
     "electron-updater": "^6.8.11",
