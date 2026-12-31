@@ -32,9 +32,9 @@
 
 <!-- github-release:start -->
 
-**[v0.17.0](https://github.com/yuchen0x1/aa-browser/releases/tag/v0.17.0)** · 2026-11-24 · 最新正式版（Windows x64、Linux x86_64）
+**[v0.19.1](https://github.com/yuchen0x1/aa-browser/releases/tag/v0.19.1)** · 2026-12-31 · 最新正式版（Windows x64、Linux x86_64）
 
-GitHub Release 更新支持官方线路优先、代理回退、断点续传和可信摘要/大小校验；尚未在中国大陆网络或完整 Release 大包上实测。Windows 安装包仍未 Authenticode 签名。
+维护性补丁，不改变浏览器运行行为：修正文档中的版本与状态信息，使 README、维护文档与工具数量同当前源码一致，并对齐 lint 配置 schema。Windows 安装包仍未 Authenticode 签名；Linux 验证范围限 Ubuntu 24.04 CI/Xvfb。
 
 [全部发行记录](https://github.com/yuchen0x1/aa-browser/releases)
 
@@ -46,7 +46,7 @@ Aa Browser 是一个完整的 Chromium 桌面浏览器，任何人都可以正�
 
 它适合后台运营、数据采集、回归验证、抓包排障，以及把重复的网页操作交给模型。工作账号、个人账号与测试账号可以放在独立 Profile 中，Agent 和工作流显式绑定对应环境；有副作用的中断步骤需要先检查页面，再由人批准重试。
 
-当前源码面向 **v0.19.0**：保留原有 **47 个 MCP 工具**，增加 6 个平台入口，共 **53 个工具**。已发布版本与安装包以顶部正式发行链接为准。
+当前源码面向 **v0.19.1**：保留原有 **47 个 MCP 工具**，增加 6 个平台入口，共 **53 个工具**。已发布版本与安装包以顶部正式发行链接为准。
 
 ## 目录
 
@@ -249,11 +249,11 @@ npm run dist -- --publish never  # 产出 release/aa-browser-setup-<版本>.exe
 
 ### Linux AppImage
 
-v0.17.0 提供 Linux AppImage；Ubuntu 24.04 的 Xvfb 桌面、打包、AppImage 启动和 MCP 桥连接由标签 CI 验证，其他发行版和桌面环境仍需实机确认。下载 `aa-browser-0.17.0-linux-x86_64.AppImage`，赋予执行权限后从当前桌面会话启动。需要 GTK 3、NSS、GBM、音频库以及可用的 Chromium 沙箱；MCP 接入需要系统 Node.js 22.12 或更高版本。
+v0.19.1 提供 Linux AppImage；Ubuntu 24.04 的 Xvfb 桌面、打包、AppImage 启动和 MCP 桥连接由标签 CI 验证，其他发行版和桌面环境仍需实机确认。下载 `aa-browser-0.19.1-linux-x86_64.AppImage`，赋予执行权限后从当前桌面会话启动。需要 GTK 3、NSS、GBM、音频库以及可用的 Chromium 沙箱；MCP 接入需要系统 Node.js 22.12 或更高版本。
 
 ```bash
 mkdir -p ~/Applications
-mv aa-browser-0.17.0-linux-x86_64.AppImage ~/Applications/AaBrowser.AppImage
+mv aa-browser-0.19.1-linux-x86_64.AppImage ~/Applications/AaBrowser.AppImage
 chmod u+x ~/Applications/AaBrowser.AppImage
 ~/Applications/AaBrowser.AppImage
 ```
@@ -576,7 +576,7 @@ Agent 先列出配置文件，复制真实返回的 `id`，再绑定自己的 MC
 | --- | --- | --- |
 | Windows 11 x64 | NSIS 安装包 | 直接维护，CI 与本机回归覆盖 |
 | Windows 10 x64 | 同一安装包 | 与 Windows 11 共享安装包，仍需 Windows 10 实机升级验收 |
-| Linux x86_64（Ubuntu 桌面） | v0.17.0 AppImage | Linux 验证范围是 Ubuntu 24.04 CI/Xvfb、AppImage 启动和 MCP 桥连接；其他发行版仍需实机确认 |
+| Linux x86_64（Ubuntu 桌面） | v0.19.1 AppImage | Linux 验证范围是 Ubuntu 24.04 CI/Xvfb、AppImage 启动和 MCP 桥连接；其他发行版仍需实机确认 |
 | Windows ARM64 / macOS / Android / iOS | 暂无 | 安装器会明确拒绝，不会假装安装 |
 
 正式发行附 `SHA256SUMS.txt`、CycloneDX `sbom.cdx.json` 和 GitHub 不可变发行证明。更完整的可行性评估、系统依赖与恢复步骤见[平台指南](./docs/PLATFORMS.md)。
@@ -584,7 +584,7 @@ Agent 先列出配置文件，复制真实返回的 `id`，再绑定自己的 MC
 ## 已知限制
 
 - **未做代码签名**：Windows SmartScreen 会提示，需要手动选择「更多信息 → 仍要运行」。
-- **v0.17.0 官方安装包覆盖 Windows x64 和 Linux x86_64**：Linux 证据仅限 Ubuntu 24.04 CI/Xvfb；macOS、Windows ARM64 和移动端没有官方安装包；从源码自行构建不属于官方验证过的分发渠道。
+- **v0.19.1 官方安装包覆盖 Windows x64 和 Linux x86_64**：Linux 证据仅限 Ubuntu 24.04 CI/Xvfb；macOS、Windows ARM64 和移动端没有官方安装包；从源码自行构建不属于官方验证过的分发渠道。
 - **Linux AppImage 的 MCP 接入依赖系统 Node.js 22.12+**：Windows 未安装系统 Node 时使用应用自带的运行时。
 - **不是 Chrome 的替代品**：没有扩展商店、账号同步和多设备同步；可加载本地已解压扩展，定位仍是「浏览器内核 + Agent 接入」。
 - **Agent 权限很大**：能看到页面内容、Cookie、Storage 与网络流量；白名单、会话隔离、脱敏和审批是缓解措施，不是通用 DLP。

@@ -1,10 +1,10 @@
 # Aa Browser 维护状态
 
-基线审核于 2026-11-19（v0.2.0），当前发行状态更新于 2026-11-24（v0.17.0）。GitHub 的 [CI](https://github.com/yuchen0x1/aa-browser/actions/workflows/ci.yml)、[发行校验](https://github.com/yuchen0x1/aa-browser/actions/workflows/release-verify.yml)、[依赖审计](https://github.com/yuchen0x1/aa-browser/actions/workflows/audit.yml)、[CodeQL](https://github.com/yuchen0x1/aa-browser/actions/workflows/codeql.yml)、[最新发行](https://github.com/yuchen0x1/aa-browser/releases/latest) 提供实时状态。产品目标版本由 `package.json` 和 tag 共同确定；正式发布状态以已合并的 main 提交、标签 CI 和公开 Release 核验为准。
+基线审核于 2026-11-19（v0.2.0），当前发行状态更新于 2026-12-31（v0.19.1）。GitHub 的 [CI](https://github.com/yuchen0x1/aa-browser/actions/workflows/ci.yml)、[发行校验](https://github.com/yuchen0x1/aa-browser/actions/workflows/release-verify.yml)、[依赖审计](https://github.com/yuchen0x1/aa-browser/actions/workflows/audit.yml)、[CodeQL](https://github.com/yuchen0x1/aa-browser/actions/workflows/codeql.yml)、[最新发行](https://github.com/yuchen0x1/aa-browser/releases/latest) 提供实时状态。产品目标版本由 `package.json` 和 tag 共同确定；正式发布状态以已合并的 main 提交、标签 CI 和公开 Release 核验为准。
 
 ## 原项目
 
-Aa Browser 使用 Electron 45、TypeScript、electron-vite 和 npm。原有窗口壳层由本地 HTML/CSS/TypeScript 提供，预加载仅为壳层暴露限定 IPC。站点页使用独立 WebContentsView 和分区。主进程管理标签、历史、设置、会话恢复记录、下载、审批、网络诊断及更新。页面快照由自包含脚本提取。34 个 MCP 工具通过 stdio 桥与带 token 的本机 WebSocket 通信；`browser_performance` 提供只读性能摘要。
+Aa Browser 使用 Electron 45、TypeScript、electron-vite 和 npm。原有窗口壳层由本地 HTML/CSS/TypeScript 提供，预加载仅为壳层暴露限定 IPC。站点页使用独立 WebContentsView 和分区。主进程管理标签、历史、设置、会话恢复记录、下载、审批、网络诊断及更新。页面快照由自包含脚本提取。53 个 MCP 工具通过 stdio 桥与带 token 的本机 WebSocket 通信；`browser_performance` 提供只读性能摘要。
 
 ```text
 src/renderer  →  src/preload  →  src/main  →  Chromium WebContentsView
@@ -15,12 +15,14 @@ MCP 客户端    →  cli/mcp      →  src/main/agent-server →  tools / actio
 
 功能基线含标签与前后退、页面查找、语言和搜索设置、登录态、隔离标签、站点白名单、操作确认、历史、下载、MCP 客户端接入，以及快照和网页交互、文档导出、控制台与网络诊断。没有远程服务端、业务数据库或 schema 迁移。设置和历史用 JSON 容错及原子写入，Chromium 管理站点数据。此次 Linux 适配复用这一结构，MCP 路径独立于 AppImage 临时挂载目录。
 
-基线 `06e2bf9` 对应 v0.0.8。保留历史标签，其中一些历史版本号高于正式发行版本。历史基线 v0.2.0 新增跨会话标签恢复、`browser_performance` 工具和随发行附带的 CycloneDX SBOM。最新已发布版本 v0.17.0 于 2026-11-24 发布，提供 Windows x64 与 Linux x86_64 共 7 项资产，并加入公开 Release 下载线路回退、续传和可信校验。用户升级来源是 GitHub Releases；没有中国大陆网络速度或完整大包实测。原流水线只有 Windows，写入 README 与未来分支保护冲突，重跑还可替换同名公开资产。v0.1.0 使用版本文档随 PR 提交和只读周期检查，跨平台构建通过后上传草稿，GitHub 锁定公开资产；v0.2.0 沿用同一流程并把 SBOM 纳入资产集与 SHA-256 清单。
+历史基线 `06e2bf9` 对应 v0.0.8；下表按版本保留发布核验证据（较早行属历史版本）。当前最新已发布版本 v0.19.1 于 2026-12-31 发布，为维护性补丁：修正文档版本与状态一致性、对齐 lint 配置 schema，不改变浏览器运行行为。用户升级来源是 GitHub Releases；没有中国大陆网络速度或完整大包实测。
 
 ## 验证与留档
 
 | 检查 | 基线及证据来源 |
 | --- | --- |
+| v0.19.1 当前状态 | 维护性补丁版本：修正 README/维护文档版本与状态、工具数量（53）与 lint schema 一致性，不改变运行行为；本地 `npm run check` / `npm run build` 通过。真实旧版升级、Windows Authenticode 与大陆网络完整大包仍未实测。 |
+| v0.19.0 正式状态 | 标签 `v0.19.0` 已在 GitHub 发布为 Latest 正式版；双平台资产（Windows NSIS、Linux AppImage）、更新元数据、SBOM 与 SHA-256 清单齐备；重做 AI 页内人机接管。 |
 | v0.17.0 正式状态 | PR #20 合并提交 `cdea12d`；标签 CI run `45421349555` 的 Windows/Linux 与发布作业成功。发布后核验 run `45424988340` 和 `gh release verify` 均通过，Latest 不可变 Release 的 7 项资产已核验；没有中国大陆网络或完整大包下载实测。 |
 | v0.16.0 正式状态 | v0.17.0 发布前的 Latest Release；标签 CI run `45402036248` 成功，Windows/Linux 7 项资产齐全。 |
 | v0.15.0 正式状态 | 标签 `v0.15.0` 指向 `c3368bf`；GitHub Latest Release 为不可变公开版本，5 项资产（Windows 安装包、blockmap、`latest.yml`、SBOM、SHA-256 清单）齐全。Windows 桌面回归与安装包冒烟已在标签 CI 中通过；真实渲染进程崩溃注入恢复与 Windows Authenticode 签名仍未验证。 |
@@ -34,7 +36,7 @@ MCP 客户端    →  cli/mcp      →  src/main/agent-server →  tools / actio
 | 安装器与 connect-only | 纯函数 4/4（平台资产、稳定路径、digest、PE/ELF 文件头）；对 `release/win-unpacked` 执行 `--connect-only --dir ... --verify --json` 通过，`--print-config` 输出可用的 MCP 命令；Linux 由 CI 在 AppImage 上执行同一测试 |
 | MCP 桥离线行为 | `npm run test:bridge`：浏览器未运行时 `tools/call` 在 8 秒内返回工具级 `isError`，不再挂到客户端超时 |
 | 注入脚本转义 | `npm run test:page-scripts`（已并入 `npm run check`）：编译 `src/snapshot/scripts.ts` 后在 vm 沙箱里跑真实注入脚本，断言 `</script>`、U+2028/U+2029 不会截断脚本，`ref` 只放行 `^e\d+$`，文本/选择器/上传文件名能原样还原。对应 CodeQL `js/bad-code-sanitization`（安全严重度 6.1，中等）的清理要求：数据进脚本一律走 `refLiteral()` / `jsLiteral()` |
-| README 多语言 | 主文 `README.md`（简体中文，完整 663 行）+ 11 种精简导读（en / zh-TW / ja / ko / es / pt-BR / fr / de / ru / ar / hi，各 203 行）；清单在 `docs/i18n/readme-languages.jsonon`，说明见 `docs/i18n/README.md`。`npm run check:readme-i18n`（已并入 `npm run check`）校验清单 ↔ 语言栏 ↔ 文件 ↔ 相对链接一致，并断言安装命令、34 个工具名、`127.0.0.1`、180/120 秒、Node.js 22.12 与必应真实快照示例未在翻译中丢失；翻译为精简导读，权威细节以中文主文为准 |
+| README 多语言 | 主文 `README.md`（简体中文，完整版）+ 11 种精简导读（en / zh-TW / ja / ko / es / pt-BR / fr / de / ru / ar / hi）；清单在 `docs/i18n/readme-languages.json`，说明见 `docs/i18n/README.md`。`npm run check:readme-i18n`（已并入 `npm run check`）校验清单 ↔ 语言栏 ↔ 文件 ↔ 相对链接一致，并断言安装命令、`47` 工具基线、`127.0.0.1`、180/120 秒、Node.js 22.12 与必应真实快照示例未在翻译中丢失；翻译为精简导读，权威细节以中文主文为准 |
 | DSH 插件 | `npm run check:dsh` 校验清单/patch 两行/桥版本/locale/detail/图标/市场条目；已通过 `plugin_manager install_bundle` 安装到当前 profile（`aa-browser-dsh@0.1.0`，两行启用），当前会话已暴露 34 个 `mcp__aa-browser__*` 工具；插件市场收录尚未提交（需 npm 发布与外部仓库 PR） |
 | 跨会话恢复 | 持久化单测覆盖凭据剥离、去重、上限、损坏/未来版本；桌面回归覆盖种子会话恢复、活动标签恢复和「隔离标签不入记录」 |
 | 性能摘要 | 冒烟测试在真实页面调用 `browser_performance`，断言导航/资源/DOM 字段和当前 URL |

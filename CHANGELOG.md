@@ -2,6 +2,14 @@
 
 产品版本摘要见 [`docs/releases/release-notes.md`](./docs/releases/release-notes.md)，与 GitHub Release 逐字同步的正文归档位于 [`docs/releases/bodies/`](./docs/releases/bodies/)；新版本使用 [`release-notes-template.md`](./docs/releases/release-notes-template.md)。
 
+## v0.19.1 — 2026-12-31
+
+- **维护性补丁**：不改变浏览器运行行为，仅修正文档与配置一致性。
+- **文档版本对齐**：README「最新更新」、Linux AppImage 安装说明、平台支持表与已知限制统一更新到当前版本，清除过期的 v0.17.0 描述。
+- **维护状态同步**：`docs/MAINTENANCE.md` 当前发行状态、最新已发布版本与 MCP 工具数量（47 → 53）更新到实际值。
+- **Lint 配置**：`biome.json` schema 对齐到 2.6.12，消除每次 lint 的版本不一致提示。
+- **兼容性**：浏览器用户数据、Profile、设置、MCP 配置和 Windows/Linux 更新源格式不变。
+
 ## v0.19.0 — 2026-11-26
 
 - **点击网页接管操作**：AI 操作网页时页面默认只读；第一次点击网页或 HUD 的「接管页面」会暂停 AI 并把操作权交给用户，第一次点击不会投递给网页，避免误点链接或提交导致整页跳转。
